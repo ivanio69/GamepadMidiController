@@ -4,7 +4,7 @@ A standalone macOS application based on [romandykyi/GamepadMidiController](https
 
 ## Install and play
 
-The supplied app targets **Apple Silicon (M1/M2/M3/M4 and newer), macOS 14 or later**. No Python, Homebrew, Xcode, MIDI driver, IAC configuration or Internet connection is required to run it. The app forwards MIDI; it does not contain a synthesizer.
+The supplied app targets **Apple Silicon (M1/M2/M3/M4 and newer), macOS 26 or later**. No Python, Homebrew, Xcode, MIDI driver, IAC configuration or Internet connection is required to run it. The app forwards MIDI; it does not contain a synthesizer.
 
 1. Unzip `Gamepad-MIDI-macOS-Apple-Silicon.zip` and move **Gamepad MIDI.app** to Applications.
 2. Connect your controller over USB or pair it in macOS Bluetooth settings.
@@ -12,7 +12,7 @@ The supplied app targets **Apple Silicon (M1/M2/M3/M4 and newer), macOS 14 or la
 4. Leave MIDI output on **Gamepad MIDI · virtual port**, then select **Gamepad MIDI** as a MIDI input in your DAW. Arm a software instrument track. Alternatively choose an existing MIDI destination directly in the app.
 5. Press **Send test note** to send MIDI note 60 on channel 1, with automatic note-off after 300 ms.
 
-The build is locally ad-hoc signed. It has not been signed with an Apple Developer ID or notarized. Intel builds are not included.
+The packaged Python/SDL binaries require macOS 26; the packager derives the minimum OS from the embedded Mach-O deployment targets. The build is locally ad-hoc signed. It has not been signed with an Apple Developer ID or notarized. Intel builds are not included.
 
 ## Controls
 

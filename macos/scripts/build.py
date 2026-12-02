@@ -44,6 +44,20 @@ def relocate(path,replacements):
         path.write_bytes(data)
     return bool(cmds)
 
+def minimum_macos(paths):
+    required=(14,0,0)
+    for path in paths:
+        data=path.read_bytes()
+        if len(data)<32 or struct.unpack_from('<I',data)[0]!=0xfeedfacf:continue
+        offset=32
+        for _ in range(struct.unpack_from('<I',data,16)[0]):
+            cmd,size=struct.unpack_from('<II',data,offset)
+            if cmd in (0x32,0x24):
+                value=struct.unpack_from('<I',data,offset+(12 if cmd==0x32 else 8))[0]
+                required=max(required,(value>>16,(value>>8)&255,value&255))
+            offset+=size
+    return '.'.join(map(str,required))
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--output',type=Path,default=ROOT.parent.parent/'outputs')
@@ -115,7 +129,7 @@ def main():
             subprocess.run(['/usr/bin/codesign','--force','--sign','-',str(path)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
     info={'CFBundleName':'Gamepad MIDI','CFBundleDisplayName':'Gamepad MIDI','CFBundleIdentifier':'com.ivanio.gamepadmidi.mac',
           'CFBundleVersion':'1','CFBundleShortVersionString':'1.0.0','CFBundleExecutable':'GamepadMIDI',
-          'CFBundlePackageType':'APPL','LSMinimumSystemVersion':'14.0','NSHighResolutionCapable':True,'LSEnvironment':{'PYTHONNOUSERSITE':'1','PYTHONDONTWRITEBYTECODE':'1'},
+          'CFBundlePackageType':'APPL','LSMinimumSystemVersion':minimum_macos(files),'NSHighResolutionCapable':True,'LSEnvironment':{'PYTHONNOUSERSITE':'1','PYTHONDONTWRITEBYTECODE':'1'},
           'NSBluetoothAlwaysUsageDescription':'Connect a Bluetooth game controller to send MIDI.',
           'NSHumanReadableCopyright':'Based on GamepadMidiController by Roman Dykyi. GPL-3.0.'}
     (contents/'Info.plist').write_bytes(plistlib.dumps(info))
