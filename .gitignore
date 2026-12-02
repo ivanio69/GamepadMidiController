@@ -361,3 +361,9 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# macOS build and Python cache
+__pycache__/
+*.pyc
+*.app/
+macos/libSDL3.0.dylib

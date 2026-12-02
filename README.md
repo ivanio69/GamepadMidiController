@@ -1,3 +1,13 @@
+# Gamepad MIDI — macOS edition
+
+This fork adds a standalone Apple Silicon macOS app with a live controller display, editable mappings for all SDL3 button positions and axes, JSON profiles, hot-plug support and a native CoreMIDI virtual output.
+
+See **[macOS installation, controls and build instructions](macos/README.md)** or **[Краткую инструкцию на русском](macos/QUICKSTART-RU.txt)**.
+
+The original GPL-3.0 C++ application by Roman Dykyi is preserved below and in `GamepadMidiController/`. The macOS application has a separate platform adapter in `macos/`.
+
+---
+
 # GamepadToMidi
 
 GamepadToMidi lets you turn a standard game controller into a playable MIDI instrument. 
@@ -55,3 +65,4 @@ To be implemented. . .
 ## Used libraries
 - https://github.com/celtera/libremidi
 - https://github.com/univrsal/libgamepad
+
